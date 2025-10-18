@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>道歉信</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置严谨正式主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            formal: {
+              dark: '#1E293B',    // 正文深色（庄重）
+              blue: '#1E40AF',    // 标题/按钮色（信任蓝）
+              light: '#F8FAFC',   // 背景浅色
+              border: '#94A3B8'   // 边框色
+            }
+          },
+          fontFamily: {
+            formal: ['"Noto Sans SC"', 'sans-serif'], // 思源黑体（严谨端庄，适配中文）
+          },
+        },
+      }
+    }
+  </script>
+  
+  <!-- 自定义正式风格工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .card-shadow {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+      .btn-formal {
+        transition: all 0.3s ease;
+      }
+      .btn-formal:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.15);
+      }
+      .btn-formal:active {
+        transform: translateY(0);
+      }
+      .text-formal-spacing {
+        letter-spacing: 0.5px; /* 字间距优化，提升严谨感 */
+      }
+    }
+  </style>
+  
+  <!-- 引入严谨字体（思源黑体，确保显示效果） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<!-- 道歉信页面主体（严谨正式布局） -->
+<body class="min-h-screen bg-formal-light font-formal text-formal-dark flex items-center justify-center p-4">
+  <!-- 页面容器（卡片式设计，庄重简洁） -->
+  <div class="w-full max-w-2xl bg-white rounded-xl card-shadow p-8 md:p-12 border border-formal-border/30">
+    <!-- 道歉信标题（居中，庄重蓝，加粗） -->
+    <h2 class="text-[clamp(1.8rem,4vw,2.2rem)] font-semibold text-formal-blue text-center mb-10 pb-4 border-b border-formal-border/20">
+      道歉信
+    </h2>
+    
+    <!-- 道歉信内容（左对齐，行高优化，预留扩展空间） -->
+    <div class="text-formal-spacing text-[clamp(1rem,2vw,1.2rem)] leading-relaxed mb-12">
+      <p class="mb-6">萌新小宝：</p>
+      <p class="mb-6">我想对你说，真的很抱歉</p>
+      <!-- 以下是预留的文本扩展空间，后续直接添加内容即可 -->
+      <p class="mb-6">你像我的老师，劝导我，怎么说呢，我们是游戏好友，探讨过命运</p>
+      <p class="mb-6">想过世界是如何诞生的，我真的很喜欢和你在一起的那种感觉</p>
+      <p class="mb-6">我也不知道我们是什么关系，但我知道我们可以无话不谈</p>
+      <p class="mb-6">而我因为情绪问题，一次次删掉你，伤害你，我不想说什么这是最后一次了，我知道你很难相信，我甚至自己都不相信</p>
+      <p class="mb-6">我给你传播过很多负能量，我知道你真的累了，我的错</p>
+      <p class="mb-6">我现在只能说，我会用昨天的行为做为参照系，要求明天的我该怎么样</p>
+      <p class="mb-6">我的进步不会因为你了，因为我知道了如果通过外驱力的进步，是不堪一击的</p>
+      <p class="mb-6">我的文笔很差吧，希望你读到不会感觉到尴尬和压力</p>
+      <p class="text-right mt-10">你的游戏好友采儿呀</p>
+      <p class="text-right">2025/10/19</p>
+    </div>
+    
+    <!-- 返回主页面按钮（个性化精美，与正式风格协调） -->
+    <div class="flex justify-center">
+      <a href="index.html" class="btn-formal inline-flex items-center gap-2 px-8 py-3 bg-formal-blue text-white rounded-lg shadow-lg">
+        <i class="fa fa-arrow-left"></i>
+        <span>返回生日页面</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

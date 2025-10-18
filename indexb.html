@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古风书屋 - 资治通鉴名言</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置古风主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ancient: {
+              paper: '#F8F2E4',  // 古纸色
+              ink: '#2D2320',    // 墨色
+              cinnabar: '#A8332E', // 朱砂红
+              gold: '#C2A46F',   // 鎏金
+            }
+          },
+          fontFamily: {
+            gufeng: ['"Ma Shan Zheng"', 'cursive', 'serif'], // 古风书法字体
+          },
+        },
+      }
+    }
+  </script>
+  
+  <!-- 自定义古风工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .ancient-border {
+        border-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M5 5L95 5L95 95L5 95Z" stroke="%23C2A46F" stroke-width="4" fill="none" stroke-dasharray="8,4"/></svg>') 30 stretch;
+      }
+      .scroll-gufeng {
+        scrollbar-width: thin;
+        scrollbar-color: #C2A46F #F8F2E4;
+      }
+      .scroll-gufeng::-webkit-scrollbar {
+        width: 8px;
+      }
+      .scroll-gufeng::-webkit-scrollbar-thumb {
+        background-color: #C2A46F;
+        border-radius: 4px;
+      }
+      .scroll-gufeng::-webkit-scrollbar-track {
+        background-color: #F8F2E4;
+      }
+      .bg-parchment {
+        background-image: url('data:image/svg+xml;utf8,<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L200 200M200 0L0 200" stroke="%23C2A46F" stroke-width="0.3" stroke-opacity="0.2"/><path d="M0 100L200 100M100 0L100 200" stroke="%23C2A46F" stroke-width="0.3" stroke-opacity="0.2"/></svg>');
+      }
+    }
+    
+    /* 名言弹出动画 */
+    @keyframes fadeInUpGufeng {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUpGufeng 0.8s ease-out forwards;
+    }
+  </style>
+  
+  <!-- 引入古风字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+
+<!-- 古风页面主体 -->
+<body class="min-h-screen bg-ancient-paper scroll-gufeng flex flex-col items-center justify-center p-4">
+  <!-- 古风背景（淡雅宣纸纹理） -->
+  <div class="fixed inset-0 z-0 bg-parchment opacity-40"></div>
+  
+  <!-- 主内容容器（卷轴样式） -->
+  <div class="relative z-10 w-full max-w-2xl bg-ancient-paper/95 border-4 border-ancient-gold rounded-lg shadow-2xl p-8 mb-10 ancient-border">
+    <!-- 书屋标题 -->
+    <h2 class="font-gufeng text-[clamp(2.2rem,6vw,3.5rem)] text-ancient-cinnabar text-center mb-10 border-b-2 border-ancient-gold/40 pb-4">
+      《资治通鉴》名言警句
+    </h2>
+    
+    <!-- 名言显示区域（留白充足，仿书法作品） -->
+    <div id="quoteDisplay" class="font-gufeng text-[clamp(1.6rem,5vw,2.8rem)] text-ancient-ink text-center min-h-[220px] flex items-center justify-center py-6 px-4 animate-fade-in-up">
+      <!-- 名言通过JS插入 -->
+    </div>
+    
+    <!-- 控制按钮区域 -->
+    <div class="flex justify-center mt-12">
+      <button id="nextQuoteBtn" class="font-gufeng text-xl text-ancient-gold bg-ancient-ink/15 px-8 py-3 rounded-full shadow-lg hover:bg-ancient-ink/25 transition-all duration-300 transform hover:scale-105 active:scale-95">
+        <i class="fa fa-scroll mr-2"></i>下一条名言
+      </button>
+    </div>
+  </div>
+  
+  <!-- 返回主页面按钮 -->
+  <a href="index.html" class="relative z-10 font-gufeng text-xl text-ancient-cinnabar bg-ancient-gold/20 px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+    <i class="fa fa-arrow-left mr-2"></i>返回生日页面
+  </a>
+
+  <script>
+    // 1. 30条《资治通鉴》名言（第一条固定为"暴虎冯河，吾不与之"）
+    const quotesList = [
+      "暴虎冯河，吾不与之",
+      "兼听则明，偏信则暗",
+      "用人如器，各取所长",
+      "治世以大德，不以小惠",
+      "明者见危于无形，智者见祸于未萌",
+      "口有蜜，腹有剑",
+      "疾风知劲草，板荡识诚臣",
+      "善用人者必使有材者竭其力，有识者竭其谋",
+      "以铜为镜，可以正衣冠；以史为镜，可以知兴替；以人为镜，可以明得失",
+      "祸兮福所倚，福兮祸所伏",
+      "天作孽，犹可违；自作孽，不可活",
+      "见利不诱，见害不惧",
+      "智者弃短取长，以致其功",
+      "穷当益坚，老当益壮",
+      "生于忧患，死于安乐",
+      "明主之任人，如巧匠之制木",
+      "水至清则无鱼，人至察则无徒",
+      "先义而后利者荣，先利而后义者辱",
+      "君子之爱人也以德，小人之爱人也以姑息",
+      "赏不避仇雠，罚不阿亲戚",
+      "天下熙熙，皆为利来；天下攘攘，皆为利往",
+      "非我而当者，吾师也；是我而当者，吾友也",
+      "泰山不让土壤，故能成其大；河海不择细流，故能就其深",
+      "欲治其国者，先齐其家；欲齐其家者，先修其身",
+      "工欲善其事，必先利其器",
+      "己所不欲，勿施于人",
+      "得道者多助，失道者寡助",
+      "学而不厌，诲人不倦",
+      "临渊羡鱼，不如退而结网",
+      "功者，难成而易败；时者，难得而易失"
+    ];
+    
+    // 2. 状态管理（确保名言不重复）
+    let usedQuotes = new Set(); // 存储已显示的名言索引
+    const quoteDisplay = document.getElementById('quoteDisplay');
+    const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+    
+    // 3. 初始化：显示第一条名言（固定）
+    function initFirstQuote() {
+      const firstQuoteIndex = 0;
+      quoteDisplay.textContent = quotesList[firstQuoteIndex];
+      usedQuotes.add(firstQuoteIndex); // 标记为已使用
+    }
+    
+    // 4. 显示下一条不重复的名言
+    function showNextQuote() {
+      // 全部名言显示完毕
+      if (usedQuotes.size >= quotesList.length) {
+        quoteDisplay.textContent = "已显示全部名言，愿君有所悟！";
+        nextQuoteBtn.disabled = true;
+        nextQuoteBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        nextQuoteBtn.classList.remove('hover:scale-105', 'active:scale-95');
+        return;
+      }
+      
+      // 随机获取未使用的名言索引
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * quotesList.length);
+      } while (usedQuotes.has(randomIndex));
+      
+      // 标记为已使用并显示（加动画）
+      usedQuotes.add(randomIndex);
+      quoteDisplay.classList.remove('animate-fade-in-up');
+      void quoteDisplay.offsetWidth; // 重置动画
+      quoteDisplay.classList.add('animate-fade-in-up');
+      quoteDisplay.textContent = quotesList[randomIndex];
+    }
+    
+    // 5. 绑定事件
+    window.onload = initFirstQuote; // 页面加载完成显示第一条
+    nextQuoteBtn.addEventListener('click', showNextQuote); // 点击下一条
+  </script>
+</body>
+</html>

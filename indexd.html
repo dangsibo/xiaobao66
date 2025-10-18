@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐厅 - 猜你喜欢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置音乐主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            music: {
+              dark: '#121212',      // 背景深色
+              purple: '#7C3AED',    // 主色
+              pink: '#EC4899',      // 辅助色
+              blue: '#3B82F6',      // 辅助色
+              light: '#F3F4F6',     // 文字浅色
+              card: '#1E1E1E'       // 歌曲卡片色
+            }
+          },
+          fontFamily: {
+            music: ['"Noto Sans SC"', 'sans-serif'], // 清晰易读
+          },
+        },
+      }
+    }
+  </script>
+  
+  <!-- 自定义音乐风格工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .music-shadow {
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateX(8px);
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+      }
+      .text-glow {
+        text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+      }
+      .bg-music-pattern {
+        background-image: 
+          radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.1) 0%, transparent 20%),
+          radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1) 0%, transparent 20%),
+          url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0 50L100 50M50 0L50 100" stroke="%237C3AED" stroke-width="0.5" stroke-opacity="0.2"/></svg>');
+      }
+    }
+    
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.5); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: wave 1.5s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.6s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.8s; }
+  </style>
+  
+  <!-- 引入字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<!-- 音乐厅页面主体（暗黑音乐风） -->
+<body class="min-h-screen bg-music-dark font-music text-music-light flex flex-col items-center justify-center p-4 bg-music-pattern">
+  <!-- 背景音乐可视化装饰 -->
+  <div class="fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute inset-0 flex justify-center items-center gap-1 opacity-20">
+      <div class="wave-bar w-2 h-16 bg-music-purple rounded-full"></div>
+      <div class="wave-bar w-2 h-24 bg-music-pink rounded-full"></div>
+      <div class="wave-bar w-2 h-20 bg-music-blue rounded-full"></div>
+      <div class="wave-bar w-2 h-12 bg-music-purple rounded-full"></div>
+      <div class="wave-bar w-2 h-18 bg-music-pink rounded-full"></div>
+    </div>
+  </div>
+  
+  <!-- 主内容容器 -->
+  <div class="relative z-10 w-full max-w-2xl">
+    <!-- 标题：猜你喜欢（居中，带光晕效果） -->
+    <h2 class="text-[clamp(2rem,5vw,3rem)] font-semibold text-center mb-10 text-glow text-transparent bg-clip-text bg-gradient-to-r from-music-purple via-music-pink to-music-blue">
+      猜你喜欢
+    </h2>
+    
+    <!-- 音乐列表（卡片式布局） -->
+    <div class="space-y-4 mb-12">
+      <!-- 10首音乐：点击播放，路径已精准匹配你的文件 -->
+      <div class="music-card bg-music-card rounded-lg p-4 flex items-center justify-between music-shadow card-hover cursor-pointer" onclick="playMusic('a-anhunqu.mp3', this)">
+        <div class="flex items-center gap-4">
+          <i class="fa fa-music text-music-purple text-xl"></i>
+          <span class="text-lg">安魂曲</span>
+        </div>
+        <i class="fa fa-play text-music-light/70 hover:text-music-purple transition-colors"></i>
+      </div>
+      
+      <div class="music-card bg-music-card rounded-lg p-4 flex items-center justify-between music-shadow card-hover cursor-pointer" onclick="playMusic('a-xianer.mp3', this)">
+        <div class="flex items-center gap-4">
+          <i class="fa fa-music text-music-pink text-xl"></i>
+          <span class="text-lg">仙儿</span>
+        </div>
+        <i class="fa fa-play text-music-light/70 hover:text-music-pink transition-colors"></i>
+      </div>
+      
+      <div class="music-card bg-music-card rounded-lg p-4 flex items-center justify-between music-shadow card-hover cursor-pointer" onclick="playMusic('a-reaini.mp3', this)">
+        <div class="flex items-center gap-4">
+          <i class="fa fa-music text-music-blue text-xl"></i>
+          <span class="text-lg">热爱105°的你</span>
+        </div>
+        <i class="fa fa-play text-music-light/70 hover:text-music-blue transition-colors"></i>
+      </div>
+      
+      <div class="music-card bg-music-card rounded-lg p-4 flex items-center justify-between music-shadow card-hover cursor-pointer" onclick="playMusic('a-chengnanhuayikai.mp3', this)">
+        <div class="flex items-center gap-4">
+          <i class="fa fa-music text-music-pink text-xl"></i>
+          <span class="text-lg">城南花已开</span>
+        </div>
+        <i class="fa fa-play text-music-light/70 hover:text-music-pink transition-colors"></i>
+      </div>
+
+    
+    <!-- 隐藏的音频元素（用于播放音乐） -->
+    <audio id="musicPlayer" preload="none">
+      <source type="audio/mpeg">
+      您的浏览器不支持音频播放
+    </audio>
+    
+    <!-- 返回主页面按钮（个性化音乐风） -->
+    <div class="flex justify-center">
+      <a href="index.html" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-music-purple to-music-darkPurple text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95">
+        <i class="fa fa-arrow-left"></i>
+        <span class="text-lg">返回生日页面</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // 音乐播放逻辑
+    const musicPlayer = document.getElementById('musicPlayer');
+    let currentPlayingCard = null; // 记录当前播放的卡片
+    
+    // 播放音乐函数
+    function playMusic(audioPath, cardElement) {
+      // 1. 检查是否已获取播放权限（浏览器限制）
+      if (musicPlayer.paused && !musicPlayer.currentTime) {
+        musicPlayer.src = audioPath;
+        musicPlayer.play().catch(() => {
+          // 首次播放需用户交互，提示点击页面
+          alert('请先点击页面任意空白处，再点击歌曲播放！');
+          // 点击后加载音频
+          document.body.addEventListener('click', () => {
+            musicPlayer.src = audioPath;
+            musicPlayer.play();
+            updatePlayState(cardElement);
+          }, { once: true });
+        });
+      } 
+      // 2. 同一首歌：切换播放/暂停
+      else if (musicPlayer.src.includes(audioPath)) {
+        if (musicPlayer.paused) {
+          musicPlayer.play();
+        } else {
+          musicPlayer.pause();
+        }
+        updatePlayState(cardElement);
+      } 
+      // 3. 不同歌曲：切换播放
+      else {
+        musicPlayer.src = audioPath;
+        musicPlayer.play();
+        updatePlayState(cardElement);
+      }
+    }
+    
+    // 更新播放状态（切换图标）
+    function updatePlayState(activeCard) {
+      // 重置之前播放的卡片图标
+      if (currentPlayingCard) {
+        const prevPlayIcon = currentPlayingCard.querySelector('.fa-play, .fa-pause');
+        prevPlayIcon.classList.remove('fa-pause', 'text-music-purple', 'text-music-pink', 'text-music-blue');
+        prevPlayIcon.classList.add('fa-play', 'text-music-light/70');
+      }
+      
+      // 更新当前播放卡片图标
+      const playIcon = activeCard.querySelector('.fa-play, .fa-pause');
+      if (musicPlayer.paused) {
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play', 'text-music-light/70');
+        currentPlayingCard = null;
+      } else {
+        playIcon.classList.remove('fa-play', 'text-music-light/70');
+        playIcon.classList.add('fa-pause');
+        currentPlayingCard = activeCard;
+      }
+    }
+    
+    // 音乐播放结束后重置状态
+    musicPlayer.addEventListener('ended', () => {
+      if (currentPlayingCard) {
+        const playIcon = currentPlayingCard.querySelector('.fa-pause');
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play', 'text-music-light/70');
+        currentPlayingCard = null;
+      }
+    });
+  </script>
+</body>
+</html>
